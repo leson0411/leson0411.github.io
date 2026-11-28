@@ -47,6 +47,15 @@ Home, About, Research, Insights, Paper Notes, Contact. CV is an English page at 
   (root `/`) from this same repo.
 - Always use `relURL` / `relLangURL` / `.RelPermalink` in templates; never hard-code `/` paths.
 - Pass the base URL at build time where it differs: `hugo --baseURL https://<host>/`.
+- Hugo version: **v0.170.1 extended**, pinned as `HUGO_VERSION` in `.github/workflows/hugo.yaml`.
+  When upgrading Hugo locally, update the workflow and the version line at the top of this file too.
+
+### GitHub Pages
+- Workflow `.github/workflows/hugo.yaml` (based on the official Hugo guide) builds and deploys on every
+  push to `main`; it can also be run manually from the Actions tab (`workflow_dispatch`).
+- The base URL comes from `actions/configure-pages` (`--baseURL` overrides `baseURL` in `hugo.toml`).
+- Repo setting required once: Settings → Pages → Source = **GitHub Actions**.
+- Never commit `public/`; the workflow builds it.
 
 ## Workflow
 - Preview: `hugo server` → http://localhost:1313/

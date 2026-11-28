@@ -7,6 +7,10 @@ enableRobotsTXT = true
 [taxonomies]
   tag = "tags"
 
+# Keep processed images in Hugo's cache dir so CI can cache them between runs.
+[caches.images]
+  dir = ":cacheDir/images"
+
 [params]
   tagline = "Green Finance & ESG in Southeast Asia"
   email = "leson@msu.edu" # TODO(Son): replace with the real address
