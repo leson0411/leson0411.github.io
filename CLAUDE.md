@@ -1,0 +1,55 @@
+# CLAUDE.md — Son Le academic website
+
+Hugo site for Son Le. Built with **Hugo Extended v0.170.1** (pin this version on GitHub Pages and Cloudflare Pages).
+
+## Purpose & audience
+- Supports Son's application for a master's programme in China.
+- Main readers: admissions committees and professors → academic, clear, concise tone.
+
+## Topics
+- ESG, green finance, circular economy — seen from Vietnam and Southeast Asia.
+- Tagline: "Green Finance & ESG in Southeast Asia" (`params.tagline` in `hugo.toml`), shown under the
+  site title in the header and on Home.
+
+## Languages
+- **en** — default language, every page. Served at `/`.
+- **zh-cn** — ONLY a short About page plus menu/button labels (`i18n/zh-cn.toml`). Served at `/zh-cn/`.
+  - Do not translate the CV; do not add Chinese summaries to posts.
+  - The Chinese About page must carry the note "本页中文内容由AI辅助翻译"
+    (set `aiTranslated: true` in its front matter; `layouts/single.html` renders the note).
+- **vi** — configured in `hugo.toml` but `disabled = true`. Enable it only when Son has the first
+  Vietnamese post. Do not create Vietnamese placeholders.
+- File naming: `index.en.md`, `index.zh-cn.md`, `index.vi.md` (or `name.<lang>.md`, `_index.<lang>.md`).
+- Never show a link to a translation that does not exist: the switcher (`layouts/_partials/lang-switch.html`)
+  greys out missing languages, and the menu (`layouts/_partials/menu.html`) falls back to the English page.
+
+## Sections
+Home, About, Research, Insights, Paper Notes, Contact. CV is an English page at `/cv/`, linked from About
+(not in the main menu).
+
+## Mainland-China friendly (hard rules)
+- NO Google Fonts, Google Analytics, YouTube, Disqus, or any external script/CSS/CDN/iframe.
+- System fonts only (font stack with CJK fallbacks in `assets/css/main.css`).
+- Keep pages light: no JavaScript unless truly necessary; compress images; self-host everything.
+
+## Theme
+- Hand-written, minimal theme in the project's `layouts/` and `assets/css/`. No external themes or modules.
+
+## Privacy
+- Never publish a home address or phone number. Email only (`params.email` in `hugo.toml`).
+
+## Content ownership
+- Son writes all content. Claude only builds structure and placeholders marked
+  `[Placeholder — Son to write]`. Claude does not write analysis or substantive content.
+
+## Deployment
+- Deployed to both GitHub Pages (repo `leson0411.github.io`, served at root `/`) and Cloudflare Pages
+  (root `/`) from this same repo.
+- Always use `relURL` / `relLangURL` / `.RelPermalink` in templates; never hard-code `/` paths.
+- Pass the base URL at build time where it differs: `hugo --baseURL https://<host>/`.
+
+## Workflow
+- Preview: `hugo server` → http://localhost:1313/
+- New post: `hugo new content research/my-post.en.md` (uses `archetypes/default.md`).
+- **Before every commit: run `hugo` and make sure it builds with no errors or warnings.**
+- `public/` and `resources/_gen/` are build output (git-ignored).

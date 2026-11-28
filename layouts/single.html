@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ if and (not .Date.IsZero) (in (slice "research" "insights" "paper-notes") .Section) }}
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+  {{ end }}
+  {{ if .Params.aiTranslated }}<p class="note">本页中文内容由AI辅助翻译</p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}

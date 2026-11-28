@@ -1,0 +1,20 @@
+{{- /* EN | 中文 | VI switcher. Only enabled languages are listed; a language
+       without a translation of this page is shown greyed out, never as a link. */ -}}
+{{- $page := . -}}
+<nav class="lang-switch" aria-label="Language">
+  {{- range $i, $s := hugo.Sites }}
+    {{- $lang := $s.Language }}
+    {{- if $i }}<span class="sep" aria-hidden="true">|</span>{{ end }}
+    {{- if eq $lang.Name $page.Language.Name }}
+      <strong aria-current="true">{{ $lang.Label }}</strong>
+    {{- else }}
+      {{- $t := "" }}
+      {{- range $page.Translations }}{{ if eq .Language.Name $lang.Name }}{{ $t = . }}{{ end }}{{ end }}
+      {{- with $t }}
+      <a href="{{ .RelPermalink }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}">{{ $lang.Label }}</a>
+      {{- else }}
+      <span class="unavailable" title="Not available in this language">{{ $lang.Label }}</span>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</nav>

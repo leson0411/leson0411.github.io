@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ site.Title }}</h1>
+  <p class="tagline">{{ site.Params.tagline }}</p>
+</section>
+{{ .Content }}
+{{ $posts := where site.RegularPages "Section" "in" (slice "research" "insights" "paper-notes") }}
+{{ with first 5 $posts.ByDate.Reverse }}
+<section>
+  <h2>{{ i18n "latest" }}</h2>
+  {{ partial "post-list.html" . }}
+</section>
+{{ end }}
+{{ end }}

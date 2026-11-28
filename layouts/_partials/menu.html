@@ -1,0 +1,24 @@
+{{- /* Main menu. Each item links to the page in the current language if it
+       exists, otherwise falls back to the default-language (English) page. */ -}}
+{{- $current := . -}}
+{{- $default := index hugo.Sites 0 -}}
+{{- $items := slice
+    (dict "key" "home" "path" "/")
+    (dict "key" "about" "path" "/about")
+    (dict "key" "research" "path" "/research")
+    (dict "key" "insights" "path" "/insights")
+    (dict "key" "paper_notes" "path" "/paper-notes")
+    (dict "key" "contact" "path" "/contact") -}}
+<nav class="menu" aria-label="Main">
+  <ul>
+  {{- range $items }}
+    {{- $key := .key }}
+    {{- $p := site.GetPage .path }}
+    {{- if not $p }}{{ $p = $default.GetPage .path }}{{ end }}
+    {{- with $p }}
+    {{- $active := or (eq .RelPermalink $current.RelPermalink) (and (ne .Kind "home") ($current.IsDescendant .)) }}
+    <li><a href="{{ .RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ i18n $key | default .Title }}</a></li>
+    {{- end }}
+  {{- end }}
+  </ul>
+</nav>

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ with .Pages.ByDate.Reverse }}
+  {{ partial "post-list.html" . }}
+{{ else }}
+  <p>{{ i18n "no_posts" }}</p>
+{{ end }}
+{{ end }}
