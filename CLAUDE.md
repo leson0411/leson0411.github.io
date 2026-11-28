@@ -32,11 +32,22 @@ Home, About, Research, Insights, Paper Notes, Contact. CV is an English page at 
 
 ## Mainland-China friendly (hard rules)
 - NO Google Fonts, Google Analytics, YouTube, Disqus, or any external script/CSS/CDN/iframe.
-- System fonts only (font stack with CJK fallbacks in `assets/css/main.css`).
+- System fonts, with ONE exception: at most one self-hosted Latin font file (.woff2, SIL OFL licence) in
+  `static/fonts/`, licence file alongside. Currently `BeVietnamPro-SemiBold.woff2` (Be Vietnam Pro 600,
+  subset to Latin + Vietnamese, ~27 KB) + `OFL.txt`, used for headings/UI only. Body text and all Chinese
+  text use system fonts (stacks in `assets/css/main.css`); /zh-cn/ must look right with system CJK fonts.
+  Do not add more font files or weights.
 - Keep pages light: no JavaScript unless truly necessary; compress images; self-host everything.
 
 ## Theme
 - Hand-written, minimal theme in the project's `layouts/` and `assets/css/`. No external themes or modules.
+- Design: one bold element — the red 黎山 seal (`layouts/_partials/seal.html`); everything else quiet.
+  Palette (CSS vars): paper #FFFFFF, celadon #EDF1EC, ink #1C2B27, mangrove #2D5F4C (links),
+  seal red #AE2F1C (seal + keyboard focus ring ONLY), ash #5C6964 (meta).
+- English body: system serif; headings: Be Vietnam Pro. Chinese: system sans, justified, line-height 1.85.
+- Markdown tables render booktabs-style (top/mid/bottom rules, right-aligned numbers) via
+  `layouts/_markup/render-table.html`; use `--:` columns for numbers.
+- No animation, no JS. Keep visible focus outlines and the skip link.
 
 ## Privacy
 - Never publish a home address or phone number. Email only (`params.email` in `hugo.toml`).

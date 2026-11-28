@@ -7,3 +7,8 @@ contact = "联系"
 email = "邮箱"
 latest = "最新文章"
 no_posts = "暂无文章。"
+skip = "跳到正文"
+tags = "标签"
+table = "表格"
+[posts]
+other = "{{ .Count }} 篇"

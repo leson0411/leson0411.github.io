@@ -1,9 +1,13 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-{{ with .Pages.ByDate.Reverse }}
-  {{ partial "post-list.html" . }}
-{{ else }}
-  <p>{{ i18n "no_posts" }}</p>
-{{ end }}
+<div class="wrap">
+  <header class="article__head">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ with .Pages.ByDate.Reverse }}
+    {{ partial "post-list.html" . }}
+  {{ else }}
+    <p class="empty">{{ i18n "no_posts" }}</p>
+  {{ end }}
+</div>
 {{ end }}
