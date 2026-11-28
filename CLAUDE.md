@@ -14,6 +14,9 @@ Hugo site for Son Le. Built with **Hugo Extended v0.170.1** (pin this version on
 ## Languages
 - **en** — default language, every page. Served at `/`.
 - **zh-cn** — ONLY a short About page plus menu/button labels (`i18n/zh-cn.toml`). Served at `/zh-cn/`.
+  - Chinese name: **黎山** (full Vietnamese name: Lê Vũ Hoàng Sơn). The zh-cn site title is "黎山 Son Le"
+    (`languages.zh-cn.title` in `hugo.toml`); the Chinese About page opens with "黎山 (Lê Vũ Hoàng Sơn)".
+    The English site title stays "Son Le".
   - Do not translate the CV; do not add Chinese summaries to posts.
   - The Chinese About page must carry the note "本页中文内容由AI辅助翻译"
     (set `aiTranslated: true` in its front matter; `layouts/single.html` renders the note).

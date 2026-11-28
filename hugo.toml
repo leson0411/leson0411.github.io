@@ -23,6 +23,7 @@ enableRobotsTXT = true
   [languages.zh-cn]
     label = "中文"
     locale = "zh-CN"
+    title = "黎山 Son Le"
     weight = 2
   # Vietnamese is configured but disabled until the first Vietnamese post exists.
   [languages.vi]
