@@ -1,14 +1,38 @@
 {{ define "main" }}
 <section class="hero">
-  <h1>{{ site.Title }}</h1>
-  <p class="tagline">{{ site.Params.tagline }}</p>
+  <div class="wrap hero__inner">
+    {{ partial "seal.html" "large" }}
+    <div>
+      <h1 class="hero__name">{{ site.Title }}</h1>
+      <p class="hero__tagline">{{ site.Params.tagline }}</p>
+    </div>
+  </div>
 </section>
-{{ .Content }}
-{{ $posts := where site.RegularPages "Section" "in" (slice "research" "insights" "paper-notes") }}
-{{ with first 5 $posts.ByDate.Reverse }}
-<section>
-  <h2>{{ i18n "latest" }}</h2>
-  {{ partial "post-list.html" . }}
-</section>
-{{ end }}
+
+<div class="wrap">
+  <div class="intro prose">{{ .Content }}</div>
+
+  {{- /* One row per writing section: name, post count, latest post.
+         Falls back to the English section where this language has none. */ -}}
+  {{- $default := index hugo.Sites 0 }}
+  <ul class="sections">
+  {{- range slice (dict "key" "research" "path" "/research") (dict "key" "insights" "path" "/insights") (dict "key" "paper_notes" "path" "/paper-notes") }}
+    {{- $key := .key }}
+    {{- $s := site.GetPage .path }}
+    {{- if not $s }}{{ $s = $default.GetPage .path }}{{ end }}
+    {{- with $s }}
+    {{- $n := len .RegularPages }}
+    <li class="sections__row">
+      <p class="sections__head">
+        <a class="sections__name" href="{{ .RelPermalink }}">{{ i18n $key | default .Title }}</a>
+        <span class="sections__count">{{ if $n }}{{ i18n "posts" $n }}{{ else }}{{ i18n "no_posts" }}{{ end }}</span>
+      </p>
+      {{- range first 1 .RegularPages.ByDate.Reverse }}
+      <p class="sections__latest"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+      {{- end }}
+    </li>
+    {{- end }}
+  {{- end }}
+  </ul>
+</div>
 {{ end }}

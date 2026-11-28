@@ -5,27 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.tagline }}{{ end }}">
+  <meta name="theme-color" content="#edf1ec">
   {{- range .AllTranslations }}
   <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
   {{- end }}
+  <link rel="icon" href="{{ `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ae2f1c'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23fff' font-family='KaiTi,STKaiti,serif'%3E%E5%B1%B1%3C/text%3E%3C/svg%3E` | safeURL }}">
+  <link rel="preload" href="{{ "fonts/BeVietnamPro-SemiBold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
+  <a class="skip" href="#main">{{ i18n "skip" }}</a>
   <header class="site-header">
-    <div class="brand">
-      <a class="site-title" href="{{ "/" | relLangURL }}">{{ site.Title }}</a>
-      <p class="tagline">{{ site.Params.tagline }}</p>
+    <div class="wrap">
+      <div class="masthead">
+        <a class="site-title" href="{{ "/" | relLangURL }}">{{ if not .IsHome }}{{ partial "seal.html" "small" }}{{ end }}<span>{{ site.Title }}</span></a>
+        {{ partial "lang-switch.html" . }}
+      </div>
+      {{ partial "menu.html" . }}
     </div>
-    {{ partial "lang-switch.html" . }}
-    {{ partial "menu.html" . }}
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
   <footer class="site-footer">
-    <p>{{ i18n "email" }}: <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
-    <p>© {{ now.Year }} {{ site.Title }}</p>
+    <div class="wrap">
+      <p>{{ i18n "email" }}: <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      <p>© {{ now.Year }} {{ site.Title }}</p>
+    </div>
   </footer>
 </body>
 </html>

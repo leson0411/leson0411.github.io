@@ -1,10 +1,23 @@
 {{ define "main" }}
-<article>
-  <h1>{{ .Title }}</h1>
-  {{ if and (not .Date.IsZero) (in (slice "research" "insights" "paper-notes") .Section) }}
-  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
-  {{ end }}
+{{- $isPost := in (slice "research" "insights" "paper-notes") .Section }}
+<article class="wrap article">
+  <header class="article__head">
+    {{- if $isPost }}{{ with .CurrentSection }}
+    <p class="article__section"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    {{- end }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- if and $isPost (not .Date.IsZero) }}
+    <p class="meta">{{ partial "date.html" .Date }}</p>
+    {{- end }}
+  </header>
   {{ if .Params.aiTranslated }}<p class="note">本页中文内容由AI辅助翻译</p>{{ end }}
-  {{ .Content }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- with .GetTerms "tags" }}
+  <p class="tags">{{ i18n "tags" }}:
+    {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ $t.RelPermalink }}">{{ $t.Data.Term }}</a>{{ end }}
+  </p>
+  {{- end }}
 </article>
 {{ end }}

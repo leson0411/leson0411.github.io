@@ -1,94 +1,471 @@
-:root {
-  --text: #1f2a24;
-  --muted: #6b7570;
-  --accent: #2f6b4f;
-  --line: #dfe5e1;
-  --bg: #ffffff;
+/* Son Le — hand-written theme.
+   One bold element: the red 黎山 seal. Everything else stays quiet.
+   Self-hosted Latin display face only; all CJK and body text use system fonts. */
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
-* { box-sizing: border-box; }
+:root {
+  --paper: #ffffff;
+  --celadon: #edf1ec;
+  --ink: #1c2b27;
+  --mangrove: #2d5f4c;
+  --seal: #ae2f1c;
+  --ash: #5c6964;
+  --rule: #c9d2cc;
+
+  --zh: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, var(--zh);
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, var(--zh), serif;
+  --kai: "KaiTi", "STKaiti", "Kaiti SC", "AR PL UKai CN", var(--zh), serif;
+
+  --measure: 34rem;
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
-    "Source Han Sans SC", sans-serif;
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--text);
-  background: var(--bg);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;      /* 18px */
+  line-height: 1.68;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-rendering: optimizeLegibility;
 }
 
-a { color: var(--accent); }
-a:hover { text-decoration: none; }
+.wrap {
+  max-width: calc(var(--measure) + 2.5rem);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
 
-.site-header {
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.015em; }   /* 32 → 36 */
+h2 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }                     /* 24 */
+h3 { font-size: 1.3125rem; margin: 1.75rem 0 0.5rem; }                   /* 21 */
+h4 { font-size: 1.125rem; margin: 1.5rem 0 0.5rem; }
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--mangrove);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+/* Keyboard focus: the only other place the seal red appears. */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--seal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+main:focus { outline: none; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  transform: translateY(-200%);
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 1rem;
+}
+.skip:focus { transform: none; }
+
+/* ---------- The seal ---------- */
+
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--seal);
+  color: #fff;
+  font-family: var(--kai);
+  font-weight: 400;
+  line-height: 1;
+  border-radius: 0.3em;
+  /* thin inner frame, as carved into a stone seal */
+  box-shadow: inset 0 0 0 0.09em var(--seal), inset 0 0 0 0.14em rgb(255 255 255 / 0.85);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.seal > span { display: block; }
+
+.seal--small {
+  font-size: 0.72rem;
+  padding: 0.28em 0.32em;
+  gap: 0.04em;
+  margin-right: 0.55rem;
+}
+
+.seal--large {
+  font-size: 1.6rem;
+  padding: 0.38em 0.4em;
+  gap: 0.06em;
+  transform: rotate(-3deg);
+}
+
+/* ---------- Header ---------- */
+
+.site-header { padding-top: 0.75rem; }
+
+.masthead {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 2rem;
+  gap: 1rem;
+  min-height: 2.75rem;
 }
 
 .site-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--ink);
   text-decoration: none;
 }
 
-.tagline {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+.lang-switch {
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
 }
+.lang-switch a,
+.lang-switch strong,
+.lang-switch .unavailable {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.15rem;
+}
+.lang-switch strong { font-weight: 600; color: var(--ink); }
+.lang-switch a { text-decoration: none; }
+.lang-switch a:hover { text-decoration: underline; }
+.lang-switch .sep { color: var(--rule); margin: 0 0.35rem; }
+.lang-switch .unavailable { color: var(--ash); opacity: 0.55; cursor: default; }
 
-.lang-switch { font-size: 0.9rem; }
-.lang-switch .sep { color: var(--line); margin: 0 0.4rem; }
-.lang-switch .unavailable { color: var(--muted); opacity: 0.5; cursor: default; }
-
-.menu { flex-basis: 100%; }
 .menu ul {
   list-style: none;
-  margin: 0;
+  margin: 0 -0.5rem;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
 }
-.menu a { text-decoration: none; color: var(--text); }
-.menu a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.5rem;
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.menu a:hover { color: var(--mangrove); text-decoration: underline; }
+.menu a[aria-current="page"] {
+  color: var(--mangrove);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
 
-h1, h2, h3 { line-height: 1.3; }
-.hero h1 { margin-bottom: 0.25rem; }
-.hero .tagline { font-size: 1.05rem; margin-bottom: 1.5rem; }
+/* ---------- Home ---------- */
 
-.meta, time { color: var(--muted); font-size: 0.85rem; }
+.hero {
+  background: var(--celadon);
+  margin-top: 0.75rem;
+  padding: 2.5rem 0 2.75rem;
+}
+.hero__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.hero__inner .seal { margin-top: 0.35rem; }
 
-.post-list { list-style: none; padding: 0; }
-.post-list li { margin: 0.5rem 0; }
-.post-list time { margin-left: 0.5rem; }
+.hero__name {
+  font-size: 2.5rem;          /* 40 on phones */
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.6rem;
+}
+.hero__tagline {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  color: var(--mangrove);
+  margin: 0;
+  max-width: 18em;
+  text-wrap: balance;
+}
+
+.intro {
+  font-size: 1.3125rem;       /* 21 */
+  line-height: 1.6;
+  margin: 2.25rem 0 0;
+}
+
+.sections {
+  list-style: none;
+  margin: 2.5rem 0 1rem;
+  padding: 0;
+}
+.sections__row { margin: 0 0 1.75rem; }
+.sections__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+}
+.sections__name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.3125rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.sections__name:hover { color: var(--mangrove); text-decoration: underline; }
+.sections__count {
+  font-size: 0.9375rem;
+  color: var(--ash);
+  white-space: nowrap;
+}
+.sections__latest { margin: 0.2rem 0 0; }
+
+/* ---------- Articles & lists ---------- */
+
+main { display: block; flex: 1 0 auto; padding-bottom: 3rem; }
+
+.article__head { margin: 2.5rem 0 1.75rem; }
+.article__section {
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  margin: 0 0 0.5rem;
+}
+.article__section a { text-decoration: none; }
+.article__section a:hover { text-decoration: underline; }
+
+.meta, time {
+  color: var(--ash);
+  font-size: 0.9375rem;
+}
+.meta { margin: 0; }
 
 .note {
-  color: var(--muted);
-  font-size: 0.85rem;
-  border-left: 3px solid var(--line);
-  padding-left: 0.75rem;
+  background: var(--celadon);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 3px;
+  margin: 0 0 1.75rem;
 }
 
-.site-footer {
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+.post-list li {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0 0 1.25rem;
+}
+.post-list a { font-size: 1.125rem; }
+
+.empty { color: var(--ash); }
+
+.tags {
+  margin-top: 2.5rem;
+  font-size: 0.9375rem;
+  color: var(--ash);
+}
+
+/* ---------- Prose ---------- */
+
+.prose { max-width: var(--measure); }
+.prose > :first-child { margin-top: 0; }
+
+.prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 1rem; }
+.prose li { margin: 0.25rem 0; }
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0 0 0 1.1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--ash);
+}
+
+.prose img { max-width: 100%; height: auto; display: block; }
+.prose figure { margin: 2rem 0; }
+.prose figcaption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ash);
+  margin-top: 0.6rem;
+}
+
+.prose code {
+  font-size: 0.875em;
+  background: var(--celadon);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.prose pre {
+  background: var(--celadon);
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-radius: 3px;
+}
+.prose pre code { background: none; padding: 0; }
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+
+/* Tables: booktabs style, as in an econometrics paper —
+   top, mid and bottom rules only; numbers in aligned columns. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+.prose table {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums lining-nums;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.prose thead th {
+  font-family: var(--display);
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+}
+.prose th, .prose td {
+  padding: 0.4rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.prose th:first-child, .prose td:first-child { padding-left: 0; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; }
+.prose .align-right { text-align: right; }
+.prose .align-center { text-align: center; }
+
+/* Footnotes and references */
+.prose sup { line-height: 0; }
+.footnotes {
   margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--ash);
+}
+.footnotes hr { margin: 0 0 1rem; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--celadon);
+  padding: 1.5rem 0 2rem;
+  font-family: var(--display);
+  font-size: 0.875rem;
+  color: var(--ash);
 }
 .site-footer p { margin: 0.25rem 0; }
+.site-footer a { overflow-wrap: anywhere; }
+
+/* ---------- Chinese pages: system sans, roomier leading, justified ---------- */
+
+:lang(zh) body,
+body:lang(zh) {
+  font-family: var(--zh);
+  font-size: 1.0625rem;      /* 17px reads like 18 Latin */
+  line-height: 1.85;
+}
+:lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) h4,
+:lang(zh) .hero__name, :lang(zh) .hero__tagline,
+:lang(zh) .site-title, :lang(zh) .menu a, :lang(zh) .sections__name {
+  font-family: "Be Vietnam Pro", var(--zh);
+  letter-spacing: 0;
+}
+:lang(zh) .hero__name { line-height: 1.15; }
+:lang(zh) .prose p { text-align: justify; }
+:lang(zh) .intro { font-size: 1.1875rem; line-height: 1.8; }
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 40em) {
+  .site-header { padding-top: 1.25rem; }
+  .hero { padding: 3.75rem 0 4rem; }
+  .hero__inner { gap: 1.5rem; }
+  .hero__name { font-size: 3.5rem; }         /* 56 */
+  .hero__tagline { font-size: 1.5rem; }      /* 24 */
+  .seal--large { font-size: 2.05rem; }
+  h1 { font-size: 2.25rem; }                 /* 36 */
+  .article__head { margin-top: 3.5rem; }
+  .post-list li {
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
+/* No animation is used anywhere; keep it that way for people who ask. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .site-header, .site-footer, .skip { display: none; }
+  .hero { background: none; padding: 0 0 1rem; }
+  a { color: inherit; }
+}

@@ -7,3 +7,8 @@ contact = "Liên hệ"
 email = "Email"
 latest = "Bài mới"
 no_posts = "Chưa có bài viết."
+skip = "Chuyển đến nội dung"
+tags = "Thẻ"
+table = "Bảng"
+[posts]
+other = "{{ .Count }} bài"
